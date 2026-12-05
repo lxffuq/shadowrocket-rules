@@ -254,3 +254,34 @@
 - 保留：独立 DNS代理组（不含 DIRECT）、Google/Cloudflare DoH 经组转发（组名 URL 编码）、禁止系统回退、53/853 端口保护、DNS 劫持、HTTPDNS 封堵、IPv6 关闭 + TUN 全捕获、国内游戏直连、UDP 不支持时 REJECT、全部原有分流规则。
 
 静态检查（已执行）：参数手册核对、规则集交叉比对、仓库文件核验。真机测试待用户确认（dnsleaktest、test-ipv6、王者国际服/国服、国内 App），不声称绝对零泄漏。
+
+---
+
+# 20261205i 最终优化（小范围修改，未重写配置）
+
+## 修改前后对比
+
+| 项 | 修改前（20261205i） | 修改后 | 原因 |
+|---|---|---|---|
+| fallback-dns-server | 阿里 + 腾讯 DoH 直连 | Quad9 + Google DoH，均经 DNS代理组 | 境外备用解析不落国内解析商；代理整体故障时境外解析随代理一同不可用，国内域名仍由 direct-dns-server 解析 |
+| 🎮 游戏加速组 | 含 DIRECT | 删除 DIRECT | 国际游戏不会意外直连 |
+| 头部/IPv6 注释 | 旧表述 | 更新为阿里+腾讯、节点地址说明 | 注释与实际配置一致 |
+
+未改动：Google/Cloudflare 主 DNS、独立 DNS代理组、阿里+腾讯直连解析（direct/proxy-dns-server）、禁止系统回退、53 保护与劫持、IPv6 双项、游戏规则顺序、UDP REJECT、全部保留项（AI/Apple/流媒体/广告/社交/国内外分流/自动测速组）。
+
+## 逐项核对结论
+
+- **并发查询出口**：dns-server 双通道（Google+Cloudflare）均经同一 DNS代理组，先返回者胜出但出口同为代理节点；备用链同组；国内解析独立直连通道。境外与国内解析不并发竞速，无非预期出口。
+- **劫持与 53 规则**：hijack-dns 在 DNS 模块层先行改写已知硬编码解析器查询；DST-PORT,53,REJECT 拦截其余明文 DNS。两者分工不同、无冲突。
+- **Tencent.list 抢占**：本轮重新拉取核查（25 条），不含 honorofkings/levelinfinite/intlgame/hok.com 等国际服域名；且国际服显式规则排在腾讯直连之前，双重防抢占。
+- **IPv6 兼容**：ipv6=false + prefer-ipv6=false + ::/0 捕获，静态分析兼容；iPhone 正常网络不受影响（回退 IPv4）。关闭 IPv6 只管手机侧流量与 DNS 应答，不保证节点服务器连接不用 IPv6 地址（那是 Shadowrocket 内部连接，不影响隧道流量）。
+- **bypass-system**：使用手册通用参数明确记载，当前版本有效；全局接管靠 tun-included-routes，不依赖本项。
+- **private-ip-answer=true**：保留。本配置 DNS 全程加密可信，劫持风险低；关闭会误伤局域网 DDNS 与返回私有 IP 的国内服务。
+- **DoT/DoQ 拒绝兼容性**：DST-PORT,853 为 Shadowrocket 原生语法（TCP+UDP）。被拒绝后 App 是否自动回退系统 DNS 取决于各 App 实现，不假设一定回退——列入真机验证；若某 App 异常，单独放行该 App 的 853 或移除该行即可。
+- **BlockHttpDNS**：被拒的 HTTPDNS 是否回落系统 DNS 同样取决于 App 实现（主流 SDK 以系统 DNS 为兜底，但不假设全部如此）；列入真机验证（微信、网易云、B站、美团等首次打开速度与可用性）。
+
+## 静态检查与真机测试区分
+
+静态检查（已执行）：手册参数核对、Tencent.list 重新拉取核查、规则顺序与交叉比对、仓库文件核验。
+
+待真机验证（未执行，不伪造结果）：dnsleaktest 解析器分布、test-ipv6.com、王者国际服登录/延迟/语音、王者国服与国内游戏直连、微信等 App 在 HTTPDNS/853 被拒后的可用性、节点失效时备用 DNS 切换。
