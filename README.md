@@ -1,0 +1,29 @@
+# 小火箭分流规则
+
+Shadowrocket（小火箭）分流配置：广告拦截、AI、流媒体、游戏加速、Apple、国内直连、国外代理、兜底代理。规则用 blackmatrix7 在线规则集，每天自动更新，不用手动维护。
+
+## 导入
+
+小火箭 → 配置 → 右上角 + → 粘贴链接：
+
+```
+https://raw.githubusercontent.com/lxffuq/shadowrocket-rules/main/shadowrocket.conf
+```
+
+下载后选中该配置，再把自己的订阅加进来。节点名带香港/HK、日本/JP、狮城/SG、美国/US 字样的会自动归到对应地区分组。
+
+## 分组说明
+
+- 🚀 节点选择：总开关，默认自动选最快
+- 🤖 AI服务：ChatGPT / Claude / Gemini / Copilot，默认美国节点
+- 📺 流媒体：YouTube / Netflix / Disney+ / Spotify
+- 🎮 游戏加速：Steam / Epic / 暴雪等游戏平台走最快节点；王者荣耀、微信走直连
+- 🍎 Apple服务：默认直连（下载快），可切代理
+- 🛑 广告拦截：默认拒绝
+- 🐟 漏网之鱼：兜底，默认走代理
+
+## 更新
+
+规则集每天自动更新；配置本身有改动时，在小火箭里对该配置点「重新下载」即可。
+
+规则源：[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)
