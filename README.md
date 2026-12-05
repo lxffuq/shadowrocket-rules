@@ -1,6 +1,6 @@
 # 小火箭分流规则
 
-Shadowrocket（小火箭）分流配置：国际服游戏与国外应用走代理，国内应用与国内 IP 直连，其余全部走代理。
+Shadowrocket（小火箭）分流配置：广告拦截、AI、流媒体、游戏加速、Apple、国内直连、国外代理、兜底代理。规则用 blackmatrix7 在线规则集，每天自动更新，不用手动维护。
 
 ## 导入
 
@@ -10,16 +10,20 @@ Shadowrocket（小火箭）分流配置：国际服游戏与国外应用走代�
 https://raw.githubusercontent.com/lxffuq/shadowrocket-rules/main/shadowrocket.conf
 ```
 
-下载后选中该配置，再把自己的订阅加进来。规则里的 PROXY 指你在小火箭首页选中的节点/分组；分组里有自动测速和狮城/香港/日本/美国地区组，节点名带地区字样的会自动归类。
+下载后选中该配置，再把自己的订阅加进来。节点名带香港/HK、日本/JP、狮城/SG、美国/US 字样的会自动归到对应地区分组。
 
-## 分流说明
+## 分组说明
 
-- 国际服游戏（王者荣耀国际服、Google Play 等）：代理
-- 国际社交和视频（YouTube、TikTok、Telegram、X、ChatGPT 等）：代理
-- 国内应用（微信、QQ、支付宝、淘宝、京东、抖音、B站、知乎、微博等）：直连
-- 国内 IP：直连
-- 其他全部：代理
+- 🚀 节点选择：总开关，默认自动选最快
+- 🤖 AI服务：ChatGPT / Claude / Gemini / Copilot，默认美国节点
+- 📺 流媒体：YouTube / Netflix / Disney+ / Spotify
+- 🎮 游戏加速：国外游戏/国际服（王者荣耀国际服、原神国际服、Steam / Epic / 拳头 / 暴雪等）走代理，默认狮城节点，可在分组里切换地区；国内游戏（王者国服、原神国服、和平精英、微信QQ）走直连
+- 🍎 Apple服务：默认直连（下载快），可切代理
+- 🛑 广告拦截：默认拒绝
+- 🐟 漏网之鱼：兜底，默认走代理
 
 ## 更新
 
-配置有改动时，在小火箭里对该配置点「重新下载」即可。
+规则集每天自动更新；配置本身有改动时，在小火箭里对该配置点「重新下载」即可。
+
+规则源：[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)
