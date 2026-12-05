@@ -17,7 +17,7 @@ https://raw.githubusercontent.com/lxffuq/shadowrocket-rules/main/shadowrocket.co
 - 🚀 节点选择：总开关，默认自动选最快
 - 🤖 AI服务：ChatGPT / Claude / Gemini / Copilot，默认美国节点
 - 📺 流媒体：YouTube / Netflix / Disney+ / Spotify
-- 🎮 游戏加速：国际服游戏（王者荣耀国际服、原神国际服、Steam / Epic / 拳头 / 暴雪等）默认走狮城节点，可在分组里切换地区；微信、QQ 走直连
+- 🎮 游戏加速：国外游戏/国际服（王者荣耀国际服、原神国际服、Steam / Epic / 拳头 / 暴雪等）走代理，默认狮城节点，可在分组里切换地区；国内游戏（王者国服、原神国服、和平精英、微信QQ）走直连
 - 🍎 Apple服务：默认直连（下载快），可切代理
 - 🛑 广告拦截：默认拒绝
 - 🐟 漏网之鱼：兜底，默认走代理
