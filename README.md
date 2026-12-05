@@ -17,7 +17,8 @@ https://raw.githubusercontent.com/lxffuq/shadowrocket-rules/main/shadowrocket.co
 - 🚀 节点选择：总开关，默认自动选最快
 - 🤖 AI服务：ChatGPT / Claude / Gemini / Copilot，默认美国节点
 - 📺 流媒体：YouTube / Netflix / Disney+ / Spotify
-- 🎮 游戏加速：Steam / Epic / 暴雪等游戏平台走最快节点；王者荣耀、微信走直连
+- 🎮 游戏加速：王者荣耀国际服默认新加坡节点；国内游戏（王者国服、原神国服、和平精英、微信QQ）直连；国际服/国外游戏（原神国际服、Steam / Epic / 拳头 / 暴雪等）走游戏加速，可切换地区
+- 🛡️ DNS 防泄漏：境外域名经代理加密解析（Google/Cloudflare DoH），国内域名走阿里 DoH，禁止回退系统 DNS，明文 53 端口一律拒绝；详见 [DNS优化说明.md](DNS优化说明.md)
 - 🍎 Apple服务：默认直连（下载快），可切代理
 - 🛑 广告拦截：默认拒绝
 - 🐟 漏网之鱼：兜底，默认走代理
