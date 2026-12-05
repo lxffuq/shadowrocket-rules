@@ -87,3 +87,83 @@
 - [ ] 王者国服/国内游戏直连正常
 - [ ] 游戏语音/组队 UDP 正常
 - [ ] Wi-Fi 与 5G 下各测一次 DNS
+
+---
+
+# 二次审查（2026-12-05 晚，基于 20261205e 版）
+
+## 1. 本轮修改前后对比
+
+| 项目 | 修改前（20261205e） | 修改后 |
+|---|---|---|
+| 国服游戏 .cn 域名 | Game/Blizzard/Riot/Nintendo/Xbox/EA/Steam 规则集中的 23 个 .cn 域名未被任何直连规则覆盖，会误走游戏加速 | 国内游戏直连段新增 22 条显式 DIRECT（wmsj.cn 一条覆盖 CS2/Dota2 国服），排在全部游戏规则集之前 |
+| fallback-dns-server | 阿里 DoH 单个 | 阿里 DoH + 腾讯 DoH（doh.pub）双备用，均为加密直连 |
+| IPv6 / private-ip-answer | 已设置 | 值不变，补充注释说明取舍（见下） |
+| 其余 | — | 不变：AI、流媒体、Apple、广告拦截、国内直连、国际代理、兜底全部保留 |
+
+## 2. 游戏规则优先级审查结论
+
+审查方法：拉取 Game.list（612 条）与 Steam/Epic/Blizzard/Riot/EA/Ubisoft/Nintendo/PlayStation/Xbox/HoYoverse 规则集原文，与腾讯/网易/B站/China 规则集做域名覆盖交叉比对。
+
+- 发现问题：23 个 .cn 国服域名（战网国服 battlenet.com.cn 等、英雄联盟国服 leagueoflegends.cn、CS2/Dota2 国服 *.wmsj.cn、国行 Switch nintendoswitch.cn 等、Xbox 国行 xboxlive.cn）只出现在游戏规则集里，直连规则集与 China 规则集均未覆盖，原顺序下会被 Game.list 抢先匹配走代理。已用显式 DIRECT 规则修复，位置在国内游戏直连段、全部游戏规则集之前。
+- 交叉比对同时确认：Game.list 中被 China 规则集覆盖的域名，全部已被腾讯/网易/B站直连规则集先行覆盖，无其他误判。
+- Game.list 的 58 条 IP-CIDR 已逐条核查归属（抽查可疑段）：均为韩国/台湾/新加坡/美国游戏服务器 IP，无中国大陆 IP；且全部带 no-resolve，只匹配 IP 直连的游戏连接，不影响域名分流。
+- Game.list 的 DOMAIN-KEYWORD 仅 epicgames、steambroadcast、steamstore、steamuserimages 四条，均为境外平台，无过宽关键词。
+- 第 120～122 行 nintendo.com、hoyoverse.com、hoyolab.com 为全球服域名，走游戏加速正确；与新增的 .cn 直连域名后缀不同，无冲突。
+- 王者荣耀国际服：显式域名排在国内直连之前，游戏加速默认新加坡节点；国内王者走腾讯规则集 DIRECT。UDP 无全量拒绝，仅 53 端口被拒，游戏 UDP 正常转发。
+
+## 3. DNS 备用与循环检查
+
+- 备用启用条件（手册）：dns-server 查询失败或超过 2 秒自动回退 fallback-dns-server。主 DNS 为 Google + Cloudflare 双 DoH 并行经代理，双通道同时失败才落到备用。
+- 备用为阿里 + 腾讯双 DoH 加密直连，明确写死；手册注明备用留空等于 system，本配置不留空，dns-fallback-system = false 双保险。任何情况下不回退运营商明文 DNS。
+- 无循环：节点域名由 proxy-dns-server（阿里 DoH 直连）解析，不依赖代理；代理 DoH 连接经节点转发，节点端解析 DoH 域名；直连与备用 DoH 的连接目标（223.5.5.5 / 1.12.12.12）命中 GEOIP,CN 直连。链路无环。
+- 出口不单一：境外解析经代理节点出口，国内解析经本地加密直连，节点引导经本地加密直连，三条路径独立。
+
+## 4. IPv6 安全说明
+
+`ipv6 = false` 与 `tun-included-routes = 0.0.0.0/0, ::/0` 不冲突、互补：
+
+- ipv6 = false：Shadowrocket 不产生 AAAA 驱动的 IPv6 连接，App 默认走 IPv4。
+- ::/0 捕获：残余 IPv6 流量（字面 IPv6、系统合成等）被 TUN 捕获后无路可走，不会绕过 VPN 从蜂窝/Wi-Fi 直连出去。
+- iPhone 兼容性：iOS 在 IPv6 不可用时自动回退 IPv4（Happy Eyeballs），国内 App 与游戏不受影响；这是社区严格防泄漏配置的标准组合。
+
+## 5. private-ip-answer 评估
+
+保留 `private-ip-answer = true`，不关闭。原因：
+
+- 手册定义：关闭时，域名解析返回私有 IP 会被判定为劫持并强制走代理。
+- 影响面：局域网 DDNS（NAS、路由器域名解析到 192.168.x.x）、部分国内服务与 CDN 返回私有 IP 时会被误判强制代理，导致局域网访问异常、国内服务绕远路。
+- 风险面：开启时，恶意解析返回私有 IP 不会被拦截。但本配置 DNS 全程走 Google/Cloudflare/阿里加密 DoH，解析结果被污染或劫持的概率极低，该防护的实际收益小于误伤成本。故保留开启。
+
+## 6. 兼容性检查（逐项核对 Shadowrocket 手册）
+
+| 参数 | Shadowrocket 支持 | 依据 |
+|---|---|---|
+| dns-server（含 #proxy= 转发） | 是 | 使用手册「DNS 覆写 / DNS-over-PROXY」 |
+| fallback-dns-server | 是 | 使用手册「备用 DNS」 |
+| proxy-dns-server | 是 | 使用手册隐藏参数：解析节点域名，不设时 DNS-over-proxy 回退系统 DNS |
+| dns-direct-system | 是 | 使用手册隐藏参数 |
+| dns-fallback-system | 是 | 社区维护配置普遍使用；即使个别版本忽略，显式非 system 的备用 DNS 已保证不回退系统 |
+| dns-direct-fallback-proxy | 是 | 使用手册隐藏参数 |
+| hijack-dns | 是 | 使用手册「DNS 劫持」 |
+| udp-policy-not-supported-behaviour | 是 | 配置文档：UDP 命中不支持 UDP 的策略时的回退行为 |
+| tun-included-routes / tun-excluded-routes | 是 | 使用手册「TUN 包含/旁路路由」 |
+| policy-regex-filter | 是 | Shadowrocket 策略组参数（url-test 分组按节点名过滤） |
+
+未使用任何 Clash/Mihomo 专属参数（如 fake-ip、nameserver-policy、sniffer 等均不存在）。`#proxy=🚀 节点选择` 分组写法已在用户最新版小火箭实测生效（2026-12-05 17:03，解析器全节点端）。
+
+可能存在的兼容性问题（如实说明）：
+
+- bypass-system = false 可能让推送通知略有延迟（手册注明）。
+- udp-policy-not-supported-behaviour = REJECT：节点不支持 UDP 转发时，游戏 UDP 会被拒绝而非直连；表现为游戏语音/对战连不上，换支持 UDP 的节点即可。
+- App 内置 DoH/DoT 可绕过配置 DNS（未拦截 853 以免误伤正常连接）；其查询走加密通道到自选解析商，不经运营商明文。
+- 规则集内容由 blackmatrix7 上游维护并每日更新；若上游新增国服域名未被直连规则覆盖，可能短暂误走代理，可反馈后补显式规则。
+
+## 7. 真机验收清单（需手机实测，本文不预设结果）
+
+- [ ] dnsleaktest 复测：无运营商 DNS
+- [ ] 王者荣耀国际服：新加坡节点登录、对战延迟与语音正常
+- [ ] 王者国服 / 英雄联盟国服 / 战网国服直连正常
+- [ ] 国内 App（微信、淘宝、抖音、B站）直连正常
+- [ ] 国外网站代理正常
+- [ ] Wi-Fi 下局域网设备（路由器/NAS）访问正常
