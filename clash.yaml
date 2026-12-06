@@ -1,4 +1,4 @@
-# Clash / Mihomo 分流配置（clash-20261206r，与小火箭版 shadowrocket.conf 同步）
+# Clash / Mihomo 分流配置（clash-20261206s，与小火箭版 shadowrocket.conf 同步）
 # 分流逻辑与小火箭版一致：国内直连、国外代理、王者等国际游戏走游戏加速（默认狮城）、DNS 防泄漏
 # 使用前必改：把下面 proxy-providers 里 sub1、sub2 的 url 换成你自己的订阅链接（sub1 自建订阅，sub2 机场订阅；只有一个订阅就删掉另一个并把各组 use 里的它去掉）
 # Clash 没有「首页选节点」概念：🎯 节点选择组默认狮城节点，在客户端里手动切换即可；各地区组按节点名自动归类（名字需带地区关键词）

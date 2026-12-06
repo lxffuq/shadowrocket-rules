@@ -466,4 +466,6 @@ DNS 决定 App 拿到哪个 IP，规则决定连接走哪条路；加密 DNS 只
 
 - r：补顺丰/金山直连规则集与 58同城/贝壳显式域名；流媒体补 DAZN、ParamountPlus、Crunchyroll；国外显式规则补 Discord/Slack/Notion/Reddit/Pinterest/LinkedIn/Wikipedia/GitLab/Docker 与 Zoom/Signal 域名；AI 补 Perplexity/Poe/Midjourney/HuggingFace/Runway/ElevenLabs 域名；广告拦截补 Hijacking（运营商劫持）规则集。DNS代理组改 fallback 自动兜底（狮城→香港→日本→美国，interval 60），不再跟随首页；王者 5 域名钉回狮城组直绑；地区组加 timeout=5（tolerance=50 原有）。规则集共 87 个，Clash 版同步（Clash DNS 经节点选择组默认狮城 + Quad9 备用，效果等价）。
 
+- s：按用户要求，🔐 DNS代理由 fallback 自动兜底改回 select 默认 PROXY 跟随首页节点（可手动切地区组）；王者钉狮城与其余 r 版改动不变。Clash 版 DNS 本就经节点选择组，同步版本号。
+
 注：以上为静态配置变更，真机验证以用户连接日志与 DNS 泄漏测试为准。
