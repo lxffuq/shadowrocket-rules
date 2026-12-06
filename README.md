@@ -33,6 +33,6 @@ https://raw.githubusercontent.com/lxffuq/shadowrocket-rules/main/shadowrocket.co
 
 `clash.yaml` 是与小火箭版分流逻辑一致的 Clash（Mihomo）配置：国内直连、国外代理、国际游戏走游戏加速（跟随节点选择）、DNS 防泄漏（fake-ip + 境外 DoH 经代理 + 国内域名国内 DoH）。
 
-使用前把 `proxy-providers` 里 `sub1`、`sub2` 的 url 换成自己的订阅链接（只有一个订阅就删掉另一个，并去掉各地区组 `use` 里的它）。Clash 没有「首页选节点」概念，🎯 节点选择组包含全部节点，在客户端里手动选一个即可，其余组跟随节点选择。
+使用前把 `proxy-providers` 里 `sub1`、`sub2` 的 url 换成自己的订阅链接（只有一个订阅就删掉另一个，并去掉 🎯 节点选择组 `use` 里的它）；不换就没有节点。Clash 没有「首页选节点」概念，🎯 节点选择组包含全部节点，在客户端里手动选一个即可，其余组跟随节点选择。配置已通过 Mihomo 内核校验，兼容 Stash / Clash Verge / Mihomo Party 等主流客户端；规则集走 jsdelivr CDN 下载。
 
 导入链接：https://raw.githubusercontent.com/lxffuq/shadowrocket-rules/main/clash.yaml

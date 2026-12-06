@@ -1,6 +1,6 @@
-# Clash / Mihomo 分流配置（clash-20261206t，与小火箭版 shadowrocket.conf 同步）
+# Clash / Mihomo 分流配置（clash-20261206u，与小火箭版 shadowrocket.conf 同步）
 # 分流逻辑与小火箭版一致：国内直连、国外代理、王者等国际游戏走游戏加速（跟随节点选择）、DNS 防泄漏
-# 使用前必改：把下面 proxy-providers 里 sub1、sub2 的 url 换成你自己的订阅链接（sub1 自建订阅，sub2 机场订阅；只有一个订阅就删掉另一个并把各组 use 里的它去掉）
+# 使用前必改：把下面 proxy-providers 里 sub1、sub2 的 url 换成你自己的订阅链接（sub1 自建订阅，sub2 机场订阅；只有一个订阅就删掉另一个，并把 🎯 节点选择组 use 里的它去掉）。不换订阅链接就没有节点，配置无法使用
 # Clash 没有「首页选节点」概念：🎯 节点选择组包含全部节点，在客户端里手动选一个即可，其余组跟随节点选择
 # 规则集来自 blackmatrix7 Clash 版，每日自动更新
 
@@ -80,7 +80,6 @@ dns:
     'geosite:private':
       - 223.5.5.5
       - 119.29.29.29
-  respect-rules: true
 
 proxy-providers:
   sub1:
@@ -107,7 +106,9 @@ proxy-groups:
     type: select
     proxies:
       - DIRECT
-    include-all: true
+    use:
+      - sub1
+      - sub2
   - name: 🕹️ 游戏加速
     type: select
     proxies:
@@ -143,609 +144,609 @@ rule-providers:
     format: yaml
     interval: 86400
     path: ./ruleset/12306.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/12306/12306.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/12306/12306.yaml
   AbemaTV:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/AbemaTV.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AbemaTV/AbemaTV.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AbemaTV/AbemaTV.yaml
   Advertising:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Advertising.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Advertising/Advertising.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Advertising/Advertising.yaml
   AliPay:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/AliPay.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AliPay/AliPay.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AliPay/AliPay.yaml
   Alibaba:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Alibaba.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Alibaba/Alibaba.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Alibaba/Alibaba.yaml
   Amazon:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Amazon.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Amazon/Amazon.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Amazon/Amazon.yaml
   Apple:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Apple.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Apple/Apple.yaml
   AppleTV:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/AppleTV.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleTV/AppleTV.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AppleTV/AppleTV.yaml
   BBC:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/BBC.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BBC/BBC.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/BBC/BBC.yaml
   Baidu:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Baidu.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Baidu/Baidu.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Baidu/Baidu.yaml
   BiliBili:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/BiliBili.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BiliBili/BiliBili.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/BiliBili/BiliBili.yaml
   Blizzard:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Blizzard.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Blizzard/Blizzard.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Blizzard/Blizzard.yaml
   BlockHttpDNS:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/BlockHttpDNS.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BlockHttpDNS/BlockHttpDNS.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/BlockHttpDNS/BlockHttpDNS.yaml
   CCB:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/CCB.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/CCB/CCB.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/CCB/CCB.yaml
   CMB:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/CMB.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/CMB/CMB.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/CMB/CMB.yaml
   China:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/China.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/China/China.yaml
   ChinaMobile:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/ChinaMobile.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaMobile/ChinaMobile.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMobile/ChinaMobile.yaml
   ChinaTelecom:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/ChinaTelecom.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaTelecom/ChinaTelecom.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaTelecom/ChinaTelecom.yaml
   ChinaUnicom:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/ChinaUnicom.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaUnicom/ChinaUnicom.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaUnicom/ChinaUnicom.yaml
   Claude:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Claude.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Claude/Claude.yaml
   Copilot:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Copilot.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Copilot/Copilot.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Copilot/Copilot.yaml
   DAZN:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/DAZN.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DAZN/DAZN.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/DAZN/DAZN.yaml
   DiDi:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/DiDi.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DiDi/DiDi.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/DiDi/DiDi.yaml
   DingTalk:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/DingTalk.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DingTalk/DingTalk.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/DingTalk/DingTalk.yaml
   Discord:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Discord.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Discord/Discord.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Discord/Discord.yaml
   Disney:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Disney.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Disney/Disney.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Disney/Disney.yaml
   Docker:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Docker.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Docker/Docker.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Docker/Docker.yaml
   DouYin:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/DouYin.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DouYin/DouYin.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/DouYin/DouYin.yaml
   Douyu:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Douyu.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Douyu/Douyu.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Douyu/Douyu.yaml
   EA:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/EA.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/EA/EA.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/EA/EA.yaml
   Eleme:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Eleme.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Eleme/Eleme.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Eleme/Eleme.yaml
   Epic:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Epic.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Epic/Epic.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Epic/Epic.yaml
   Facebook:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Facebook.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Facebook/Facebook.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Facebook/Facebook.yaml
   Game:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Game.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Game/Game.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Game/Game.yaml
   Gemini:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Gemini.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Gemini/Gemini.yaml
   GitHub:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/GitHub.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitHub/GitHub.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GitHub/GitHub.yaml
   GitLab:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/GitLab.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitLab/GitLab.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GitLab/GitLab.yaml
   Global:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Global.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Global/Global.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Global/Global.yaml
   Google:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Google.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Google/Google.yaml
   HBO:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/HBO.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HBO/HBO.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/HBO/HBO.yaml
   Hijacking:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Hijacking.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Hijacking/Hijacking.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Hijacking/Hijacking.yaml
   HoYoverse:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/HoYoverse.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HoYoverse/HoYoverse.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/HoYoverse/HoYoverse.yaml
   Hulu:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Hulu.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Hulu/Hulu.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Hulu/Hulu.yaml
   ICBC:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/ICBC.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ICBC/ICBC.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ICBC/ICBC.yaml
   Instagram:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Instagram.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Instagram/Instagram.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Instagram/Instagram.yaml
   JingDong:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/JingDong.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/JingDong/JingDong.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/JingDong/JingDong.yaml
   Kingsoft:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Kingsoft.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Kingsoft/Kingsoft.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Kingsoft/Kingsoft.yaml
   KuaiShou:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/KuaiShou.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/KuaiShou/KuaiShou.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KuaiShou/KuaiShou.yaml
   LinkedIn:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/LinkedIn.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/LinkedIn/LinkedIn.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/LinkedIn/LinkedIn.yaml
   MeiTuan:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/MeiTuan.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/MeiTuan/MeiTuan.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/MeiTuan/MeiTuan.yaml
   Microsoft:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Microsoft.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Microsoft/Microsoft.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Microsoft/Microsoft.yaml
   NetEase:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/NetEase.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/NetEase/NetEase.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/NetEase/NetEase.yaml
   Netflix:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Netflix.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Netflix/Netflix.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Netflix/Netflix.yaml
   Nintendo:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Nintendo.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Nintendo/Nintendo.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Nintendo/Nintendo.yaml
   Notion:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Notion.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Notion/Notion.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Notion/Notion.yaml
   OpenAI:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/OpenAI.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OpenAI/OpenAI.yaml
   ParamountPlus:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/ParamountPlus.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ParamountPlus/ParamountPlus.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ParamountPlus/ParamountPlus.yaml
   PayPal:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/PayPal.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PayPal/PayPal.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PayPal/PayPal.yaml
   Peacock:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Peacock.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Peacock/Peacock.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Peacock/Peacock.yaml
   Pinduoduo:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Pinduoduo.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Pinduoduo/Pinduoduo.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Pinduoduo/Pinduoduo.yaml
   Pinterest:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Pinterest.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Pinterest/Pinterest.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Pinterest/Pinterest.yaml
   PlayStation:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/PlayStation.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PlayStation/PlayStation.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PlayStation/PlayStation.yaml
   PrimeVideo:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/PrimeVideo.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PrimeVideo/PrimeVideo.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PrimeVideo/PrimeVideo.yaml
   Reddit:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Reddit.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Reddit/Reddit.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Reddit/Reddit.yaml
   Riot:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Riot.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Riot/Riot.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Riot/Riot.yaml
   SFExpress:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/SFExpress.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/SFExpress/SFExpress.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/SFExpress/SFExpress.yaml
   Sina:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Sina.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Sina/Sina.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Sina/Sina.yaml
   Slack:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Slack.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Slack/Slack.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Slack/Slack.yaml
   Spotify:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Spotify.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Spotify/Spotify.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Spotify/Spotify.yaml
   Steam:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Steam.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Steam/Steam.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Steam/Steam.yaml
   Telegram:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Telegram.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Telegram/Telegram.yaml
   Tencent:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Tencent.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Tencent/Tencent.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Tencent/Tencent.yaml
   TikTok:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/TikTok.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TikTok/TikTok.yaml
   Twitch:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Twitch.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitch/Twitch.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Twitch/Twitch.yaml
   Twitter:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Twitter.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitter/Twitter.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Twitter/Twitter.yaml
   UC:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/UC.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/UC/UC.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/UC/UC.yaml
   Ubisoft:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Ubisoft.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Ubisoft/Ubisoft.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Ubisoft/Ubisoft.yaml
   UnionPay:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/UnionPay.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/UnionPay/UnionPay.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/UnionPay/UnionPay.yaml
   WeChat:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/WeChat.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/WeChat/WeChat.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/WeChat/WeChat.yaml
   Weibo:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Weibo.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Weibo/Weibo.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Weibo/Weibo.yaml
   Wikipedia:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Wikipedia.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Wikipedia/Wikipedia.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Wikipedia/Wikipedia.yaml
   Xbox:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Xbox.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Xbox/Xbox.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Xbox/Xbox.yaml
   XiaoHongShu:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/XiaoHongShu.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/XiaoHongShu/XiaoHongShu.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/XiaoHongShu/XiaoHongShu.yaml
   YouTube:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/YouTube.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/YouTube/YouTube.yaml
   Youku:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Youku.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Youku/Youku.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Youku/Youku.yaml
   Zhihu:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/Zhihu.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Zhihu/Zhihu.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Zhihu/Zhihu.yaml
   iQIYI:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/iQIYI.yaml
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/iQIYI/iQIYI.yaml
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/iQIYI/iQIYI.yaml
 
 rules:
   - DST-PORT,53,REJECT
