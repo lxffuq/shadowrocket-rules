@@ -1,4 +1,4 @@
-# Clash / Mihomo 分流配置（clash-20261206q，与小火箭版 shadowrocket.conf 同步）
+# Clash / Mihomo 分流配置（clash-20261206r，与小火箭版 shadowrocket.conf 同步）
 # 分流逻辑与小火箭版一致：国内直连、国外代理、王者等国际游戏走游戏加速（默认狮城）、DNS 防泄漏
 # 使用前必改：把下面 proxy-providers 里 sub1、sub2 的 url 换成你自己的订阅链接（sub1 自建订阅，sub2 机场订阅；只有一个订阅就删掉另一个并把各组 use 里的它去掉）
 # Clash 没有「首页选节点」概念：🎯 节点选择组默认狮城节点，在客户端里手动切换即可；各地区组按节点名自动归类（名字需带地区关键词）
@@ -343,6 +343,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/Copilot.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Copilot/Copilot.yaml
+  DAZN:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/DAZN.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DAZN/DAZN.yaml
   DiDi:
     type: http
     behavior: classical
@@ -357,6 +364,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/DingTalk.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DingTalk/DingTalk.yaml
+  Discord:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Discord.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Discord/Discord.yaml
   Disney:
     type: http
     behavior: classical
@@ -364,6 +378,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/Disney.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Disney/Disney.yaml
+  Docker:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Docker.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Docker/Docker.yaml
   DouYin:
     type: http
     behavior: classical
@@ -427,6 +448,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/GitHub.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitHub/GitHub.yaml
+  GitLab:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/GitLab.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitLab/GitLab.yaml
   Global:
     type: http
     behavior: classical
@@ -448,6 +476,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/HBO.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HBO/HBO.yaml
+  Hijacking:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Hijacking.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Hijacking/Hijacking.yaml
   HoYoverse:
     type: http
     behavior: classical
@@ -483,6 +518,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/JingDong.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/JingDong/JingDong.yaml
+  Kingsoft:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Kingsoft.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Kingsoft/Kingsoft.yaml
   KuaiShou:
     type: http
     behavior: classical
@@ -490,6 +532,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/KuaiShou.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/KuaiShou/KuaiShou.yaml
+  LinkedIn:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/LinkedIn.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/LinkedIn/LinkedIn.yaml
   MeiTuan:
     type: http
     behavior: classical
@@ -525,6 +574,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/Nintendo.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Nintendo/Nintendo.yaml
+  Notion:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Notion.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Notion/Notion.yaml
   OpenAI:
     type: http
     behavior: classical
@@ -532,6 +588,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/OpenAI.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.yaml
+  ParamountPlus:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/ParamountPlus.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ParamountPlus/ParamountPlus.yaml
   PayPal:
     type: http
     behavior: classical
@@ -553,6 +616,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/Pinduoduo.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Pinduoduo/Pinduoduo.yaml
+  Pinterest:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Pinterest.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Pinterest/Pinterest.yaml
   PlayStation:
     type: http
     behavior: classical
@@ -567,6 +637,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/PrimeVideo.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PrimeVideo/PrimeVideo.yaml
+  Reddit:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Reddit.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Reddit/Reddit.yaml
   Riot:
     type: http
     behavior: classical
@@ -574,6 +651,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/Riot.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Riot/Riot.yaml
+  SFExpress:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/SFExpress.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/SFExpress/SFExpress.yaml
   Sina:
     type: http
     behavior: classical
@@ -581,6 +665,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/Sina.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Sina/Sina.yaml
+  Slack:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Slack.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Slack/Slack.yaml
   Spotify:
     type: http
     behavior: classical
@@ -665,6 +756,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/Weibo.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Weibo/Weibo.yaml
+  Wikipedia:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Wikipedia.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Wikipedia/Wikipedia.yaml
   Xbox:
     type: http
     behavior: classical
@@ -718,10 +816,17 @@ rules:
   - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
   - DOMAIN-SUFFIX,local,DIRECT
   - RULE-SET,Advertising,🛑 广告拦截
+  - RULE-SET,Hijacking,🛑 广告拦截
   - RULE-SET,OpenAI,🧠 AI服务
   - RULE-SET,Claude,🧠 AI服务
   - RULE-SET,Gemini,🧠 AI服务
   - RULE-SET,Copilot,🧠 AI服务
+  - DOMAIN-SUFFIX,perplexity.ai,🧠 AI服务
+  - DOMAIN-SUFFIX,poe.com,🧠 AI服务
+  - DOMAIN-SUFFIX,midjourney.com,🧠 AI服务
+  - DOMAIN-SUFFIX,huggingface.co,🧠 AI服务
+  - DOMAIN-SUFFIX,runwayml.com,🧠 AI服务
+  - DOMAIN-SUFFIX,elevenlabs.io,🧠 AI服务
   - RULE-SET,YouTube,🎬 流媒体
   - RULE-SET,Netflix,🎬 流媒体
   - RULE-SET,Disney,🎬 流媒体
@@ -734,20 +839,34 @@ rules:
   - RULE-SET,Peacock,🎬 流媒体
   - RULE-SET,BBC,🎬 流媒体
   - RULE-SET,AbemaTV,🎬 流媒体
+  - RULE-SET,DAZN,🎬 流媒体
+  - RULE-SET,ParamountPlus,🎬 流媒体
+  - DOMAIN-SUFFIX,crunchyroll.com,🎬 流媒体
   - RULE-SET,Telegram,🎯 节点选择
   - RULE-SET,Twitter,🎯 节点选择
   - RULE-SET,Instagram,🎯 节点选择
   - RULE-SET,Facebook,🎯 节点选择
+  - RULE-SET,Discord,🎯 节点选择
+  - RULE-SET,Slack,🎯 节点选择
+  - RULE-SET,Notion,🎯 节点选择
+  - RULE-SET,Reddit,🎯 节点选择
+  - RULE-SET,Pinterest,🎯 节点选择
+  - RULE-SET,LinkedIn,🎯 节点选择
+  - RULE-SET,Wikipedia,🎯 节点选择
+  - RULE-SET,GitLab,🎯 节点选择
+  - RULE-SET,Docker,🎯 节点选择
+  - DOMAIN-SUFFIX,zoom.us,🎯 节点选择
+  - DOMAIN-SUFFIX,signal.org,🎯 节点选择
   - RULE-SET,DouYin,DIRECT
   - DOMAIN-SUFFIX,douyin.com,DIRECT
   - DOMAIN-SUFFIX,qishui.com,DIRECT
   - RULE-SET,KuaiShou,DIRECT
   - RULE-SET,TikTok,🎯 节点选择
-  - DOMAIN-SUFFIX,honorofkings.com,🕹️ 游戏加速
-  - DOMAIN-SUFFIX,levelinfinite.com,🕹️ 游戏加速
-  - DOMAIN-SUFFIX,levelinfinite.com.cn,🕹️ 游戏加速
-  - DOMAIN-SUFFIX,intlgame.com,🕹️ 游戏加速
-  - DOMAIN-SUFFIX,hok.com,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,honorofkings.com,🇸🇬 狮城节点
+  - DOMAIN-SUFFIX,levelinfinite.com,🇸🇬 狮城节点
+  - DOMAIN-SUFFIX,levelinfinite.com.cn,🇸🇬 狮城节点
+  - DOMAIN-SUFFIX,intlgame.com,🇸🇬 狮城节点
+  - DOMAIN-SUFFIX,hok.com,🇸🇬 狮城节点
   - RULE-SET,WeChat,DIRECT
   - RULE-SET,Tencent,DIRECT
   - RULE-SET,NetEase,DIRECT
@@ -777,6 +896,8 @@ rules:
   - RULE-SET,ChinaMobile,DIRECT
   - RULE-SET,ChinaUnicom,DIRECT
   - RULE-SET,ChinaTelecom,DIRECT
+  - RULE-SET,SFExpress,DIRECT
+  - RULE-SET,Kingsoft,DIRECT
   - DOMAIN-SUFFIX,amap.com,DIRECT
   - DOMAIN-SUFFIX,autonavi.com,DIRECT
   - DOMAIN-SUFFIX,ctrip.com,DIRECT
@@ -787,6 +908,9 @@ rules:
   - DOMAIN-SUFFIX,goofish.com,DIRECT
   - DOMAIN-SUFFIX,mgtv.com,DIRECT
   - DOMAIN-SUFFIX,kugou.com,DIRECT
+  - DOMAIN-SUFFIX,58.com,DIRECT
+  - DOMAIN-SUFFIX,ke.com,DIRECT
+  - DOMAIN-SUFFIX,beike.com,DIRECT
   - DOMAIN-SUFFIX,mihoyo.com,DIRECT
   - DOMAIN-SUFFIX,yuanshen.com,DIRECT
   - DOMAIN-SUFFIX,battlenet.com.cn,DIRECT

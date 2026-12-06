@@ -464,4 +464,6 @@ DNS 决定 App 拿到哪个 IP，规则决定连接走哪条路；加密 DNS 只
 
 - q：补国内视频/银行/运营商直连规则集（iQIYI、Youku、UnionPay、CMB、ICBC、CCB、ChinaMobile、ChinaUnicom、ChinaTelecom）与闲鱼/芒果TV/酷狗显式域名；流媒体组补 HBO、PrimeVideo、Hulu、Twitch、AppleTV、Peacock、BBC、AbemaTV（AppleTV 排在 Apple 规则前）。规则集由 56 个增至 73 个，Clash 版同步。
 
+- r：补顺丰/金山直连规则集与 58同城/贝壳显式域名；流媒体补 DAZN、ParamountPlus、Crunchyroll；国外显式规则补 Discord/Slack/Notion/Reddit/Pinterest/LinkedIn/Wikipedia/GitLab/Docker 与 Zoom/Signal 域名；AI 补 Perplexity/Poe/Midjourney/HuggingFace/Runway/ElevenLabs 域名；广告拦截补 Hijacking（运营商劫持）规则集。DNS代理组改 fallback 自动兜底（狮城→香港→日本→美国，interval 60），不再跟随首页；王者 5 域名钉回狮城组直绑；地区组加 timeout=5（tolerance=50 原有）。规则集共 87 个，Clash 版同步（Clash DNS 经节点选择组默认狮城 + Quad9 备用，效果等价）。
+
 注：以上为静态配置变更，真机验证以用户连接日志与 DNS 泄漏测试为准。

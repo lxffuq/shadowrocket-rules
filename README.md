@@ -17,8 +17,8 @@ https://raw.githubusercontent.com/lxffuq/shadowrocket-rules/main/shadowrocket.co
 - 🎯 节点选择：总开关，默认跟随首页选的节点（PROXY），可手动切地区组或直连
 - 🧠 AI服务：ChatGPT / Claude / Gemini / Copilot，默认跟随首页节点，可切美国等地区组
 - 🎬 流媒体：YouTube / Netflix / Disney+ / Spotify / HBO / Prime Video / Hulu / Twitch / Apple TV+ 等，默认跟随首页节点，可切地区组
-- 🕹️ 游戏加速：王者荣耀国际服走游戏加速组，默认跟随首页节点，可在分组切回狮城；国内游戏（王者国服、原神国服、和平精英、微信QQ）直连；国际服/国外游戏（原神国际服、Steam / Epic / 拳头 / 暴雪等）走游戏加速，可切换地区
-- 🛡️ DNS 防泄漏：境外域名经代理加密解析（Cloudflare DoH，备用 Quad9），国内域名走阿里/DNSPod DoH，禁止回退系统 DNS，明文 53 端口一律拒绝；详见 [DNS优化说明.md](DNS优化说明.md)
+- 🕹️ 游戏加速：王者荣耀国际服单独绑定 🇸🇬 狮城节点；国内游戏（王者国服、原神国服、和平精英、微信QQ）直连；国际服/国外游戏（原神国际服、Steam / Epic / 拳头 / 暴雪等）走游戏加速，可切换地区
+- 🔐 DNS代理：境外域名经代理加密解析（Cloudflare DoH 主、Quad9 备），DNS 组为 fallback 自动兜底（狮城→香港→日本→美国），首页节点故障不影响解析；国内域名走阿里/DNSPod DoH，禁止回退系统 DNS，明文 53 端口一律拒绝；详见 [DNS优化说明.md](DNS优化说明.md)
 - 🍎 Apple服务：默认直连（下载快），可切代理
 - 🛑 广告拦截：默认拒绝
 - 🐟 漏网之鱼：兜底，默认走代理
