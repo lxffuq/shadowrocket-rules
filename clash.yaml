@@ -1,0 +1,717 @@
+# Clash / Mihomo 分流配置（clash-20261206p，与小火箭版 shadowrocket.conf 同步）
+# 分流逻辑与小火箭版一致：国内直连、国外代理、王者等国际游戏走游戏加速（默认狮城）、DNS 防泄漏
+# 使用前必改：把下面 proxy-providers 里 sub1、sub2 的 url 换成你自己的订阅链接（sub1 自建订阅，sub2 机场订阅；只有一个订阅就删掉另一个并把各组 use 里的它去掉）
+# Clash 没有「首页选节点」概念：🎯 节点选择组默认狮城节点，在客户端里手动切换即可；各地区组按节点名自动归类（名字需带地区关键词）
+# 规则集来自 blackmatrix7 Clash 版，每日自动更新
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+external-controller: 127.0.0.1:9090
+
+geodata-mode: true
+geo-auto-update: true
+geo-update-interval: 24
+geox-url:
+  geoip: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat
+  geosite: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat
+  mmdb: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb
+
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+
+tun:
+  enable: true
+  stack: mixed
+  auto-route: true
+  auto-detect-interface: true
+  strict-route: true
+  dns-hijack:
+    - any:53
+    - tcp://any:53
+
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - '*.lan'
+    - '+.local'
+    - '+.msftconnecttest.com'
+    - '+.msftncsi.com'
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  # 节点域名解析走国内 DoH 直连，避免代理 DNS 循环（对应小火箭 proxy-dns-server）
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  # 境外域名经代理组加密解析（对应小火箭 Cloudflare DoH 单家 + DNS代理组）；# 后是走的策略组
+  nameserver:
+    - 'https://cloudflare-dns.com/dns-query#🎯 节点选择'
+  fallback:
+    - 'https://dns.quad9.net/dns-query#🎯 节点选择'
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+      - 0.0.0.0/32
+  # 国内域名走国内 DoH 直连（对应小火箭 direct-dns-server）
+  nameserver-policy:
+    'geosite:cn':
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    'geosite:private':
+      - 223.5.5.5
+      - 119.29.29.29
+  respect-rules: true
+
+proxy-providers:
+  sub1:
+    type: http
+    url: 'https://example.com/替换成你的自建订阅链接'
+    interval: 86400
+    path: ./providers/sub1.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 300
+  sub2:
+    type: http
+    url: 'https://example.com/替换成你的机场订阅链接'
+    interval: 86400
+    path: ./providers/sub2.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 300
+
+proxy-groups:
+  - name: 🎯 节点选择
+    type: select
+    proxies:
+      - 🇸🇬 狮城节点
+      - 🇭🇰 香港节点
+      - 🏝️ 台湾节点
+      - 🇯🇵 日本节点
+      - 🇰🇷 韩国节点
+      - 🇺🇸 美国节点
+      - DIRECT
+  - name: 🇸🇬 狮城节点
+    type: url-test
+    use: [sub1, sub2]
+    filter: '(?i)新加坡|狮城|Singapore|SGP|(^|[^A-Za-z])SG([^A-Za-z]|$)|🇸🇬'
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+  - name: 🇭🇰 香港节点
+    type: url-test
+    use: [sub1, sub2]
+    filter: '(?i)香港|Hong ?Kong|HKG|(^|[^A-Za-z])HK([^A-Za-z]|$)|🇭🇰'
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+  - name: 🏝️ 台湾节点
+    type: url-test
+    use: [sub1, sub2]
+    filter: '(?i)台湾|台北|Taiwan|Taipei|TPE|(^|[^A-Za-z])TW([^A-Za-z]|$)|🇹🇼'
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+  - name: 🇯🇵 日本节点
+    type: url-test
+    use: [sub1, sub2]
+    filter: '(?i)日本|东京|大阪|Japan|Tokyo|Osaka|NRT|HND|(^|[^A-Za-z])JP([^A-Za-z]|$)|🇯🇵'
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+  - name: 🇰🇷 韩国节点
+    type: url-test
+    use: [sub1, sub2]
+    filter: '(?i)韩国|首尔|Korea|Seoul|ICN|(^|[^A-Za-z])KR([^A-Za-z]|$)|🇰🇷'
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+  - name: 🇺🇸 美国节点
+    type: url-test
+    use: [sub1, sub2]
+    filter: '(?i)美国|洛杉矶|圣何塞|西雅图|纽约|United ?States|America|LAX|SJC|SEA|NYC|(^|[^A-Za-z])US([^A-Za-z]|$)|🇺🇸'
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+  - name: 🕹️ 游戏加速
+    type: select
+    proxies:
+      - 🇸🇬 狮城节点
+      - 🇭🇰 香港节点
+      - 🏝️ 台湾节点
+      - 🇯🇵 日本节点
+      - 🇰🇷 韩国节点
+      - 🇺🇸 美国节点
+  - name: 🎬 流媒体
+    type: select
+    proxies:
+      - 🏝️ 台湾节点
+      - 🇸🇬 狮城节点
+      - 🇭🇰 香港节点
+      - 🇯🇵 日本节点
+      - 🇰🇷 韩国节点
+      - 🇺🇸 美国节点
+  - name: 🧠 AI服务
+    type: select
+    proxies:
+      - 🇺🇸 美国节点
+      - 🇸🇬 狮城节点
+      - 🇯🇵 日本节点
+  - name: 🍎 Apple服务
+    type: select
+    proxies:
+      - DIRECT
+      - 🎯 节点选择
+  - name: 🛑 广告拦截
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+  - name: 🐟 漏网之鱼
+    type: select
+    proxies:
+      - 🎯 节点选择
+      - DIRECT
+
+rule-providers:
+  '12306':
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/12306.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/12306/12306.yaml
+  Advertising:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Advertising.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Advertising/Advertising.yaml
+  AliPay:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/AliPay.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AliPay/AliPay.yaml
+  Alibaba:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Alibaba.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Alibaba/Alibaba.yaml
+  Amazon:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Amazon.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Amazon/Amazon.yaml
+  Apple:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Apple.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.yaml
+  Baidu:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Baidu.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Baidu/Baidu.yaml
+  BiliBili:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/BiliBili.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BiliBili/BiliBili.yaml
+  Blizzard:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Blizzard.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Blizzard/Blizzard.yaml
+  BlockHttpDNS:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/BlockHttpDNS.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BlockHttpDNS/BlockHttpDNS.yaml
+  China:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/China.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China.yaml
+  Claude:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Claude.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.yaml
+  Copilot:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Copilot.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Copilot/Copilot.yaml
+  DiDi:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/DiDi.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DiDi/DiDi.yaml
+  DingTalk:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/DingTalk.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DingTalk/DingTalk.yaml
+  Disney:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Disney.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Disney/Disney.yaml
+  DouYin:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/DouYin.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DouYin/DouYin.yaml
+  Douyu:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Douyu.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Douyu/Douyu.yaml
+  EA:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/EA.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/EA/EA.yaml
+  Eleme:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Eleme.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Eleme/Eleme.yaml
+  Epic:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Epic.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Epic/Epic.yaml
+  Facebook:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Facebook.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Facebook/Facebook.yaml
+  Game:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Game.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Game/Game.yaml
+  Gemini:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Gemini.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.yaml
+  GitHub:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/GitHub.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitHub/GitHub.yaml
+  Global:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Global.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Global/Global.yaml
+  Google:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Google.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.yaml
+  HoYoverse:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/HoYoverse.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HoYoverse/HoYoverse.yaml
+  Instagram:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Instagram.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Instagram/Instagram.yaml
+  JingDong:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/JingDong.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/JingDong/JingDong.yaml
+  KuaiShou:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/KuaiShou.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/KuaiShou/KuaiShou.yaml
+  MeiTuan:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/MeiTuan.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/MeiTuan/MeiTuan.yaml
+  Microsoft:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Microsoft.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Microsoft/Microsoft.yaml
+  NetEase:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/NetEase.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/NetEase/NetEase.yaml
+  Netflix:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Netflix.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Netflix/Netflix.yaml
+  Nintendo:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Nintendo.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Nintendo/Nintendo.yaml
+  OpenAI:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/OpenAI.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.yaml
+  PayPal:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/PayPal.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PayPal/PayPal.yaml
+  Pinduoduo:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Pinduoduo.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Pinduoduo/Pinduoduo.yaml
+  PlayStation:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/PlayStation.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PlayStation/PlayStation.yaml
+  Riot:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Riot.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Riot/Riot.yaml
+  Sina:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Sina.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Sina/Sina.yaml
+  Spotify:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Spotify.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Spotify/Spotify.yaml
+  Steam:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Steam.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Steam/Steam.yaml
+  Telegram:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Telegram.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.yaml
+  Tencent:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Tencent.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Tencent/Tencent.yaml
+  TikTok:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/TikTok.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.yaml
+  Twitter:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Twitter.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitter/Twitter.yaml
+  UC:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/UC.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/UC/UC.yaml
+  Ubisoft:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Ubisoft.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Ubisoft/Ubisoft.yaml
+  WeChat:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/WeChat.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/WeChat/WeChat.yaml
+  Weibo:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Weibo.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Weibo/Weibo.yaml
+  Xbox:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Xbox.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Xbox/Xbox.yaml
+  XiaoHongShu:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/XiaoHongShu.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/XiaoHongShu/XiaoHongShu.yaml
+  YouTube:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/YouTube.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.yaml
+  Zhihu:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Zhihu.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Zhihu/Zhihu.yaml
+
+rules:
+  - DST-PORT,53,REJECT
+  - DST-PORT,853,REJECT
+  - RULE-SET,BlockHttpDNS,REJECT
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,local,DIRECT
+  - RULE-SET,Advertising,🛑 广告拦截
+  - RULE-SET,OpenAI,🧠 AI服务
+  - RULE-SET,Claude,🧠 AI服务
+  - RULE-SET,Gemini,🧠 AI服务
+  - RULE-SET,Copilot,🧠 AI服务
+  - RULE-SET,YouTube,🎬 流媒体
+  - RULE-SET,Netflix,🎬 流媒体
+  - RULE-SET,Disney,🎬 流媒体
+  - RULE-SET,Spotify,🎬 流媒体
+  - RULE-SET,Telegram,🎯 节点选择
+  - RULE-SET,Twitter,🎯 节点选择
+  - RULE-SET,Instagram,🎯 节点选择
+  - RULE-SET,Facebook,🎯 节点选择
+  - RULE-SET,DouYin,DIRECT
+  - DOMAIN-SUFFIX,douyin.com,DIRECT
+  - DOMAIN-SUFFIX,qishui.com,DIRECT
+  - RULE-SET,KuaiShou,DIRECT
+  - RULE-SET,TikTok,🎯 节点选择
+  - DOMAIN-SUFFIX,honorofkings.com,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,levelinfinite.com,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,levelinfinite.com.cn,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,intlgame.com,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,hok.com,🕹️ 游戏加速
+  - RULE-SET,WeChat,DIRECT
+  - RULE-SET,Tencent,DIRECT
+  - RULE-SET,NetEase,DIRECT
+  - RULE-SET,BiliBili,DIRECT
+  - RULE-SET,XiaoHongShu,DIRECT
+  - RULE-SET,JingDong,DIRECT
+  - RULE-SET,MeiTuan,DIRECT
+  - RULE-SET,AliPay,DIRECT
+  - RULE-SET,Alibaba,DIRECT
+  - RULE-SET,Pinduoduo,DIRECT
+  - RULE-SET,Weibo,DIRECT
+  - RULE-SET,Sina,DIRECT
+  - RULE-SET,Zhihu,DIRECT
+  - RULE-SET,Baidu,DIRECT
+  - RULE-SET,DiDi,DIRECT
+  - RULE-SET,12306,DIRECT
+  - RULE-SET,Eleme,DIRECT
+  - RULE-SET,Douyu,DIRECT
+  - RULE-SET,DingTalk,DIRECT
+  - RULE-SET,UC,DIRECT
+  - DOMAIN-SUFFIX,amap.com,DIRECT
+  - DOMAIN-SUFFIX,autonavi.com,DIRECT
+  - DOMAIN-SUFFIX,ctrip.com,DIRECT
+  - DOMAIN-SUFFIX,c-ctrip.com,DIRECT
+  - DOMAIN-SUFFIX,huya.com,DIRECT
+  - DOMAIN-SUFFIX,ximalaya.com,DIRECT
+  - DOMAIN-SUFFIX,xmcdn.com,DIRECT
+  - DOMAIN-SUFFIX,mihoyo.com,DIRECT
+  - DOMAIN-SUFFIX,yuanshen.com,DIRECT
+  - DOMAIN-SUFFIX,battlenet.com.cn,DIRECT
+  - DOMAIN-SUFFIX,blizzard.cn,DIRECT
+  - DOMAIN-SUFFIX,blizzardgames.cn,DIRECT
+  - DOMAIN-SUFFIX,blzstatic.cn,DIRECT
+  - DOMAIN-SUFFIX,leagueoflegends.cn,DIRECT
+  - DOMAIN-SUFFIX,lpl.com.cn,DIRECT
+  - DOMAIN-SUFFIX,wmsj.cn,DIRECT
+  - DOMAIN-SUFFIX,nintendoswitch.cn,DIRECT
+  - DOMAIN-SUFFIX,nintendoswitch.com.cn,DIRECT
+  - DOMAIN-SUFFIX,mariokart.cn,DIRECT
+  - DOMAIN-SUFFIX,mariokart.com.cn,DIRECT
+  - DOMAIN-SUFFIX,legendofzelda.cn,DIRECT
+  - DOMAIN-SUFFIX,legendofzelda.com.cn,DIRECT
+  - DOMAIN-SUFFIX,supermariobros.com.cn,DIRECT
+  - DOMAIN-SUFFIX,supersmashbros.cn,DIRECT
+  - DOMAIN-SUFFIX,supersmashbros.com.cn,DIRECT
+  - DOMAIN-SUFFIX,nintendolabo.cn,DIRECT
+  - DOMAIN-SUFFIX,miitomo.com.cn,DIRECT
+  - DOMAIN-SUFFIX,xn--mts47c3w9b1qr.cn,DIRECT
+  - DOMAIN-SUFFIX,xboxlive.cn,DIRECT
+  - DOMAIN-SUFFIX,dungeonkeeper.cn,DIRECT
+  - DOMAIN-SUFFIX,dungeonkeeper.com.cn,DIRECT
+  - RULE-SET,Game,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,steamcontent.com,DIRECT
+  - DOMAIN-SUFFIX,steamstatic.com,DIRECT
+  - DOMAIN-SUFFIX,steamcdn-a.akamaihd.net,DIRECT
+  - DOMAIN-SUFFIX,steampipe.akamaized.net,DIRECT
+  - DOMAIN-SUFFIX,steampipe-partner.akamaized.net,DIRECT
+  - DOMAIN-SUFFIX,steampipe-kr.akamaized.net,DIRECT
+  - DOMAIN-SUFFIX,steamchina.com,DIRECT
+  - DOMAIN-SUFFIX,eccdnx.com,DIRECT
+  - DOMAIN-SUFFIX,8686c.com,DIRECT
+  - DOMAIN-SUFFIX,tnkjmec.com,DIRECT
+  - DOMAIN,f3b7q2p3.ssl.hwcdn.net,DIRECT
+  - RULE-SET,Steam,🕹️ 游戏加速
+  - RULE-SET,Epic,🕹️ 游戏加速
+  - RULE-SET,Blizzard,🕹️ 游戏加速
+  - RULE-SET,Riot,🕹️ 游戏加速
+  - RULE-SET,EA,🕹️ 游戏加速
+  - RULE-SET,Ubisoft,🕹️ 游戏加速
+  - RULE-SET,Nintendo,🕹️ 游戏加速
+  - RULE-SET,PlayStation,🕹️ 游戏加速
+  - RULE-SET,Xbox,🕹️ 游戏加速
+  - RULE-SET,HoYoverse,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,riotgames.com,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,leagueoflegends.com,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,ea.com,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,ubisoft.com,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,playstation.com,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,xbox.com,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,nintendo.com,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,hoyoverse.com,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,hoyolab.com,🕹️ 游戏加速
+  - RULE-SET,Apple,🍎 Apple服务
+  - RULE-SET,Google,🎯 节点选择
+  - RULE-SET,Microsoft,🎯 节点选择
+  - RULE-SET,GitHub,🎯 节点选择
+  - RULE-SET,PayPal,🎯 节点选择
+  - RULE-SET,Amazon,🎯 节点选择
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - DOMAIN-SUFFIX,xn--fiqs8s,DIRECT
+  - RULE-SET,China,DIRECT
+  - GEOIP,CN,DIRECT
+  - RULE-SET,Global,🎯 节点选择
+  - MATCH,🐟 漏网之鱼
