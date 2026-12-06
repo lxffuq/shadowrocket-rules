@@ -1,7 +1,7 @@
-# Clash / Mihomo 分流配置（clash-20261206s，与小火箭版 shadowrocket.conf 同步）
-# 分流逻辑与小火箭版一致：国内直连、国外代理、王者等国际游戏走游戏加速（默认狮城）、DNS 防泄漏
+# Clash / Mihomo 分流配置（clash-20261206t，与小火箭版 shadowrocket.conf 同步）
+# 分流逻辑与小火箭版一致：国内直连、国外代理、王者等国际游戏走游戏加速（跟随节点选择）、DNS 防泄漏
 # 使用前必改：把下面 proxy-providers 里 sub1、sub2 的 url 换成你自己的订阅链接（sub1 自建订阅，sub2 机场订阅；只有一个订阅就删掉另一个并把各组 use 里的它去掉）
-# Clash 没有「首页选节点」概念：🎯 节点选择组默认狮城节点，在客户端里手动切换即可；各地区组按节点名自动归类（名字需带地区关键词）
+# Clash 没有「首页选节点」概念：🎯 节点选择组包含全部节点，在客户端里手动选一个即可，其余组跟随节点选择
 # 规则集来自 blackmatrix7 Clash 版，每日自动更新
 
 mixed-port: 7890
@@ -106,79 +106,20 @@ proxy-groups:
   - name: 🎯 节点选择
     type: select
     proxies:
-      - 🇸🇬 狮城节点
-      - 🇭🇰 香港节点
-      - 🏝️ 台湾节点
-      - 🇯🇵 日本节点
-      - 🇰🇷 韩国节点
-      - 🇺🇸 美国节点
       - DIRECT
-  - name: 🇸🇬 狮城节点
-    type: url-test
-    use: [sub1, sub2]
-    filter: '(?i)新加坡|狮城|Singapore|SGP|(^|[^A-Za-z])SG([^A-Za-z]|$)|🇸🇬'
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-  - name: 🇭🇰 香港节点
-    type: url-test
-    use: [sub1, sub2]
-    filter: '(?i)香港|Hong ?Kong|HKG|(^|[^A-Za-z])HK([^A-Za-z]|$)|🇭🇰'
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-  - name: 🏝️ 台湾节点
-    type: url-test
-    use: [sub1, sub2]
-    filter: '(?i)台湾|台北|Taiwan|Taipei|TPE|(^|[^A-Za-z])TW([^A-Za-z]|$)|🇹🇼'
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-  - name: 🇯🇵 日本节点
-    type: url-test
-    use: [sub1, sub2]
-    filter: '(?i)日本|东京|大阪|Japan|Tokyo|Osaka|NRT|HND|(^|[^A-Za-z])JP([^A-Za-z]|$)|🇯🇵'
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-  - name: 🇰🇷 韩国节点
-    type: url-test
-    use: [sub1, sub2]
-    filter: '(?i)韩国|首尔|Korea|Seoul|ICN|(^|[^A-Za-z])KR([^A-Za-z]|$)|🇰🇷'
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-  - name: 🇺🇸 美国节点
-    type: url-test
-    use: [sub1, sub2]
-    filter: '(?i)美国|洛杉矶|圣何塞|西雅图|纽约|United ?States|America|LAX|SJC|SEA|NYC|(^|[^A-Za-z])US([^A-Za-z]|$)|🇺🇸'
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
+    include-all: true
   - name: 🕹️ 游戏加速
     type: select
     proxies:
-      - 🇸🇬 狮城节点
-      - 🇭🇰 香港节点
-      - 🏝️ 台湾节点
-      - 🇯🇵 日本节点
-      - 🇰🇷 韩国节点
-      - 🇺🇸 美国节点
+      - 🎯 节点选择
   - name: 🎬 流媒体
     type: select
     proxies:
-      - 🏝️ 台湾节点
-      - 🇸🇬 狮城节点
-      - 🇭🇰 香港节点
-      - 🇯🇵 日本节点
-      - 🇰🇷 韩国节点
-      - 🇺🇸 美国节点
+      - 🎯 节点选择
   - name: 🧠 AI服务
     type: select
     proxies:
-      - 🇺🇸 美国节点
-      - 🇸🇬 狮城节点
-      - 🇯🇵 日本节点
+      - 🎯 节点选择
   - name: 🍎 Apple服务
     type: select
     proxies:
@@ -862,11 +803,11 @@ rules:
   - DOMAIN-SUFFIX,qishui.com,DIRECT
   - RULE-SET,KuaiShou,DIRECT
   - RULE-SET,TikTok,🎯 节点选择
-  - DOMAIN-SUFFIX,honorofkings.com,🇸🇬 狮城节点
-  - DOMAIN-SUFFIX,levelinfinite.com,🇸🇬 狮城节点
-  - DOMAIN-SUFFIX,levelinfinite.com.cn,🇸🇬 狮城节点
-  - DOMAIN-SUFFIX,intlgame.com,🇸🇬 狮城节点
-  - DOMAIN-SUFFIX,hok.com,🇸🇬 狮城节点
+  - DOMAIN-SUFFIX,honorofkings.com,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,levelinfinite.com,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,levelinfinite.com.cn,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,intlgame.com,🕹️ 游戏加速
+  - DOMAIN-SUFFIX,hok.com,🕹️ 游戏加速
   - RULE-SET,WeChat,DIRECT
   - RULE-SET,Tencent,DIRECT
   - RULE-SET,NetEase,DIRECT
