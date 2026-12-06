@@ -14,18 +14,18 @@ https://raw.githubusercontent.com/lxffuq/shadowrocket-rules/main/shadowrocket.co
 
 ## 分组说明
 
-- 🚀 节点选择：总开关，默认自动选最快
-- 🤖 AI服务：ChatGPT / Claude / Gemini / Copilot，默认美国节点
-- 📺 流媒体：YouTube / Netflix / Disney+ / Spotify
-- 🎮 游戏加速：王者荣耀国际服默认新加坡节点；国内游戏（王者国服、原神国服、和平精英、微信QQ）直连；国际服/国外游戏（原神国际服、Steam / Epic / 拳头 / 暴雪等）走游戏加速，可切换地区
-- 🛡️ DNS 防泄漏：境外域名经代理加密解析（Google/Cloudflare DoH），国内域名走阿里 DoH，禁止回退系统 DNS，明文 53 端口一律拒绝；详见 [DNS优化说明.md](DNS优化说明.md)
+- 🎯 节点选择：总开关，默认跟随首页选的节点（PROXY），可手动切地区组或直连
+- 🧠 AI服务：ChatGPT / Claude / Gemini / Copilot，默认跟随首页节点，可切美国等地区组
+- 🎬 流媒体：YouTube / Netflix / Disney+ / Spotify / HBO / Prime Video / Hulu / Twitch / Apple TV+ 等，默认跟随首页节点，可切地区组
+- 🕹️ 游戏加速：王者荣耀国际服走游戏加速组，默认跟随首页节点，可在分组切回狮城；国内游戏（王者国服、原神国服、和平精英、微信QQ）直连；国际服/国外游戏（原神国际服、Steam / Epic / 拳头 / 暴雪等）走游戏加速，可切换地区
+- 🛡️ DNS 防泄漏：境外域名经代理加密解析（Cloudflare DoH，备用 Quad9），国内域名走阿里/DNSPod DoH，禁止回退系统 DNS，明文 53 端口一律拒绝；详见 [DNS优化说明.md](DNS优化说明.md)
 - 🍎 Apple服务：默认直连（下载快），可切代理
 - 🛑 广告拦截：默认拒绝
 - 🐟 漏网之鱼：兜底，默认走代理
 
 ## 更新
 
-规则集每天自动更新；配置本身有改动时，在小火箭里对该配置点「重新下载」即可。
+规则集每天自动更新；配置带 update-url 自更新：小火箭里点该配置的 (i) → 更新即可（首次需导入带自更新的链接版本）。
 
 规则源：[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)
 

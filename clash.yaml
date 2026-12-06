@@ -1,4 +1,4 @@
-# Clash / Mihomo 分流配置（clash-20261206p，与小火箭版 shadowrocket.conf 同步）
+# Clash / Mihomo 分流配置（clash-20261206q，与小火箭版 shadowrocket.conf 同步）
 # 分流逻辑与小火箭版一致：国内直连、国外代理、王者等国际游戏走游戏加速（默认狮城）、DNS 防泄漏
 # 使用前必改：把下面 proxy-providers 里 sub1、sub2 的 url 换成你自己的订阅链接（sub1 自建订阅，sub2 机场订阅；只有一个订阅就删掉另一个并把各组 use 里的它去掉）
 # Clash 没有「首页选节点」概念：🎯 节点选择组默认狮城节点，在客户端里手动切换即可；各地区组按节点名自动归类（名字需带地区关键词）
@@ -203,6 +203,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/12306.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/12306/12306.yaml
+  AbemaTV:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/AbemaTV.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AbemaTV/AbemaTV.yaml
   Advertising:
     type: http
     behavior: classical
@@ -238,6 +245,20 @@ rule-providers:
     interval: 86400
     path: ./ruleset/Apple.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.yaml
+  AppleTV:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/AppleTV.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleTV/AppleTV.yaml
+  BBC:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/BBC.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BBC/BBC.yaml
   Baidu:
     type: http
     behavior: classical
@@ -266,6 +287,20 @@ rule-providers:
     interval: 86400
     path: ./ruleset/BlockHttpDNS.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BlockHttpDNS/BlockHttpDNS.yaml
+  CCB:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/CCB.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/CCB/CCB.yaml
+  CMB:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/CMB.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/CMB/CMB.yaml
   China:
     type: http
     behavior: classical
@@ -273,6 +308,27 @@ rule-providers:
     interval: 86400
     path: ./ruleset/China.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China.yaml
+  ChinaMobile:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/ChinaMobile.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaMobile/ChinaMobile.yaml
+  ChinaTelecom:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/ChinaTelecom.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaTelecom/ChinaTelecom.yaml
+  ChinaUnicom:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/ChinaUnicom.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaUnicom/ChinaUnicom.yaml
   Claude:
     type: http
     behavior: classical
@@ -385,6 +441,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/Google.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.yaml
+  HBO:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/HBO.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HBO/HBO.yaml
   HoYoverse:
     type: http
     behavior: classical
@@ -392,6 +455,20 @@ rule-providers:
     interval: 86400
     path: ./ruleset/HoYoverse.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HoYoverse/HoYoverse.yaml
+  Hulu:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Hulu.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Hulu/Hulu.yaml
+  ICBC:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/ICBC.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ICBC/ICBC.yaml
   Instagram:
     type: http
     behavior: classical
@@ -462,6 +539,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/PayPal.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PayPal/PayPal.yaml
+  Peacock:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Peacock.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Peacock/Peacock.yaml
   Pinduoduo:
     type: http
     behavior: classical
@@ -476,6 +560,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/PlayStation.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PlayStation/PlayStation.yaml
+  PrimeVideo:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/PrimeVideo.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PrimeVideo/PrimeVideo.yaml
   Riot:
     type: http
     behavior: classical
@@ -525,6 +616,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/TikTok.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.yaml
+  Twitch:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Twitch.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitch/Twitch.yaml
   Twitter:
     type: http
     behavior: classical
@@ -546,6 +644,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/Ubisoft.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Ubisoft/Ubisoft.yaml
+  UnionPay:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/UnionPay.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/UnionPay/UnionPay.yaml
   WeChat:
     type: http
     behavior: classical
@@ -581,6 +686,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/YouTube.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.yaml
+  Youku:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Youku.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Youku/Youku.yaml
   Zhihu:
     type: http
     behavior: classical
@@ -588,6 +700,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/Zhihu.yaml
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Zhihu/Zhihu.yaml
+  iQIYI:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/iQIYI.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/iQIYI/iQIYI.yaml
 
 rules:
   - DST-PORT,53,REJECT
@@ -607,6 +726,14 @@ rules:
   - RULE-SET,Netflix,🎬 流媒体
   - RULE-SET,Disney,🎬 流媒体
   - RULE-SET,Spotify,🎬 流媒体
+  - RULE-SET,HBO,🎬 流媒体
+  - RULE-SET,PrimeVideo,🎬 流媒体
+  - RULE-SET,Hulu,🎬 流媒体
+  - RULE-SET,Twitch,🎬 流媒体
+  - RULE-SET,AppleTV,🎬 流媒体
+  - RULE-SET,Peacock,🎬 流媒体
+  - RULE-SET,BBC,🎬 流媒体
+  - RULE-SET,AbemaTV,🎬 流媒体
   - RULE-SET,Telegram,🎯 节点选择
   - RULE-SET,Twitter,🎯 节点选择
   - RULE-SET,Instagram,🎯 节点选择
@@ -641,6 +768,15 @@ rules:
   - RULE-SET,Douyu,DIRECT
   - RULE-SET,DingTalk,DIRECT
   - RULE-SET,UC,DIRECT
+  - RULE-SET,iQIYI,DIRECT
+  - RULE-SET,Youku,DIRECT
+  - RULE-SET,UnionPay,DIRECT
+  - RULE-SET,CMB,DIRECT
+  - RULE-SET,ICBC,DIRECT
+  - RULE-SET,CCB,DIRECT
+  - RULE-SET,ChinaMobile,DIRECT
+  - RULE-SET,ChinaUnicom,DIRECT
+  - RULE-SET,ChinaTelecom,DIRECT
   - DOMAIN-SUFFIX,amap.com,DIRECT
   - DOMAIN-SUFFIX,autonavi.com,DIRECT
   - DOMAIN-SUFFIX,ctrip.com,DIRECT
@@ -648,6 +784,9 @@ rules:
   - DOMAIN-SUFFIX,huya.com,DIRECT
   - DOMAIN-SUFFIX,ximalaya.com,DIRECT
   - DOMAIN-SUFFIX,xmcdn.com,DIRECT
+  - DOMAIN-SUFFIX,goofish.com,DIRECT
+  - DOMAIN-SUFFIX,mgtv.com,DIRECT
+  - DOMAIN-SUFFIX,kugou.com,DIRECT
   - DOMAIN-SUFFIX,mihoyo.com,DIRECT
   - DOMAIN-SUFFIX,yuanshen.com,DIRECT
   - DOMAIN-SUFFIX,battlenet.com.cn,DIRECT

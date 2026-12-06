@@ -462,4 +462,6 @@ DNS 决定 App 拿到哪个 IP，规则决定连接走哪条路；加密 DNS 只
 - e：.cn 与 .中国 兜底直连（排在王者国际服规则之后）；新增台湾/韩国节点组。
 - f：境外 DoH 改单家（主 Cloudflare，备用 Quad9，原 Google+Cloudflare 并行、Quad9+Google 备用）；hijack-dns 由 13 个补至 21 个（新增 360、CNNIC、AdGuard、OpenDNS 备）。
 
+- q：补国内视频/银行/运营商直连规则集（iQIYI、Youku、UnionPay、CMB、ICBC、CCB、ChinaMobile、ChinaUnicom、ChinaTelecom）与闲鱼/芒果TV/酷狗显式域名；流媒体组补 HBO、PrimeVideo、Hulu、Twitch、AppleTV、Peacock、BBC、AbemaTV（AppleTV 排在 Apple 规则前）。规则集由 56 个增至 73 个，Clash 版同步。
+
 注：以上为静态配置变更，真机验证以用户连接日志与 DNS 泄漏测试为准。
