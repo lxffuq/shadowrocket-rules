@@ -1,7 +1,7 @@
-# Clash / Mihomo 分流配置（clash-20261206u，与小火箭版 shadowrocket.conf 同步）
+# Clash / Mihomo 分流配置（clash-20261206v，与小火箭版 shadowrocket.conf 同步）
 # 分流逻辑与小火箭版一致：国内直连、国外代理、王者等国际游戏走游戏加速（跟随节点选择）、DNS 防泄漏
 # 使用前必改：把下面 proxy-providers 里 sub1、sub2 的 url 换成你自己的订阅链接（sub1 自建订阅，sub2 机场订阅；只有一个订阅就删掉另一个，并把 🎯 节点选择组 use 里的它去掉）。不换订阅链接就没有节点，配置无法使用
-# Clash 没有「首页选节点」概念：🎯 节点选择组包含全部节点，在客户端里手动选一个即可，其余组跟随节点选择
+# Clash 没有「首页选节点」概念：🎯 节点选择组默认走 ♻️ 自动选择（测速选最快节点），想指定节点就在组里手动选，DIRECT 也保留在组内可手动切；其余组跟随节点选择
 # 规则集来自 blackmatrix7 Clash 版，每日自动更新
 
 mixed-port: 7890
@@ -105,10 +105,20 @@ proxy-groups:
   - name: 🎯 节点选择
     type: select
     proxies:
+      - ♻️ 自动选择
       - DIRECT
     use:
       - sub1
       - sub2
+  - name: ♻️ 自动选择
+    type: url-test
+    use:
+      - sub1
+      - sub2
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    timeout: 5000
   - name: 🕹️ 游戏加速
     type: select
     proxies:
