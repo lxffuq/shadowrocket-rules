@@ -28,3 +28,11 @@ https://raw.githubusercontent.com/lxffuq/shadowrocket-rules/main/shadowrocket.co
 规则集每天自动更新；配置本身有改动时，在小火箭里对该配置点「重新下载」即可。
 
 规则源：[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)
+
+## Clash / Mihomo 版
+
+`clash.yaml` 是与小火箭版分流逻辑一致的 Clash（Mihomo）配置：国内直连、国外代理、国际游戏走游戏加速（默认狮城）、DNS 防泄漏（fake-ip + 境外 DoH 经代理 + 国内域名国内 DoH）。
+
+使用前把 `proxy-providers` 里 `sub1`、`sub2` 的 url 换成自己的订阅链接（只有一个订阅就删掉另一个，并去掉各地区组 `use` 里的它）。Clash 没有「首页选节点」概念，🎯 节点选择组默认狮城节点，在客户端里手动切换；地区组按节点名自动归类，节点名需带地区关键词。
+
+导入链接：https://raw.githubusercontent.com/lxffuq/shadowrocket-rules/main/clash.yaml
