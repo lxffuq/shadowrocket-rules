@@ -1,7 +1,9 @@
-# Clash / Mihomo 分流配置（clash-20261206v，与小火箭版 shadowrocket.conf 同步）
+# Clash / Mihomo 分流配置（clash-20261207w，与小火箭版 shadowrocket.conf 同步；Mihomo 与 Stash 双兼容）
 # 分流逻辑与小火箭版一致：国内直连、国外代理、王者等国际游戏走游戏加速（跟随节点选择）、DNS 防泄漏
 # 使用前必改：把下面 proxy-providers 里 sub1、sub2 的 url 换成你自己的订阅链接（sub1 自建订阅，sub2 机场订阅；只有一个订阅就删掉另一个，并把 🎯 节点选择组 use 里的它去掉）。不换订阅链接就没有节点，配置无法使用
+# 订阅链接必须是 Clash 格式（返回 YAML 节点列表）：通用/base64 订阅链接直接填会拉不到节点，先用订阅转换（target=clash）转成 Clash 链接再填。Stash 导入后在订阅页手动更新一次 providers，节点才会出现
 # Clash 没有「首页选节点」概念：🎯 节点选择组默认走 ♻️ 自动选择（测速选最快节点），想指定节点就在组里手动选，DIRECT 也保留在组内可手动切；其余组跟随节点选择
+# w 版修复（2026-12-07）：DNS 改为跟随分流规则（Mihomo respect-rules / Stash follow-rule），去掉 Mihomo 专属的 #组名 后缀——Stash 不认该后缀且默认 DNS 直连，境外 DoH 直连在国内网络会被拦，是 Stash 上「没法用」的可能真因；改后 cloudflare-dns.com、dns.quad9.net 经规则走代理，国内 DoH 经规则直连
 # 规则集来自 blackmatrix7 Clash 版，每日自动更新
 
 mixed-port: 7890
@@ -47,6 +49,10 @@ dns:
   enable: true
   listen: 0.0.0.0:1053
   ipv6: false
+  # DNS 上游连接跟随分流规则：境外 DoH（cloudflare-dns.com、dns.quad9.net）经规则走代理组，国内 DoH 经规则直连，防泄漏且不被直连拦截
+  # respect-rules 是 Mihomo 的开关，follow-rule 是 Stash 的开关，两个核心各认一个、互不干扰；不要再给 nameserver 加 #组名 后缀（Stash 不认）
+  respect-rules: true
+  follow-rule: true
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
@@ -61,11 +67,11 @@ dns:
   proxy-server-nameserver:
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
-  # 境外域名经代理组加密解析（对应小火箭 Cloudflare DoH 单家 + DNS代理组）；# 后是走的策略组
+  # 境外域名经代理加密解析（对应小火箭 Cloudflare DoH 单家 + DNS代理组）；上游连接由上面的 respect-rules/follow-rule 按规则走代理组，不再用 #组名 后缀
   nameserver:
-    - 'https://cloudflare-dns.com/dns-query#🎯 节点选择'
+    - 'https://cloudflare-dns.com/dns-query'
   fallback:
-    - 'https://dns.quad9.net/dns-query#🎯 节点选择'
+    - 'https://dns.quad9.net/dns-query'
   fallback-filter:
     geoip: true
     geoip-code: CN

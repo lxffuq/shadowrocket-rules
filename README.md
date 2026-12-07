@@ -33,6 +33,6 @@ https://raw.githubusercontent.com/lxffuq/shadowrocket-rules/main/shadowrocket.co
 
 `clash.yaml` 是与小火箭版分流逻辑一致的 Clash（Mihomo）配置：国内直连、国外代理、国际游戏走游戏加速（跟随节点选择）、DNS 防泄漏（fake-ip + 境外 DoH 经代理 + 国内域名国内 DoH）。
 
-使用前把 `proxy-providers` 里 `sub1`、`sub2` 的 url 换成自己的订阅链接（只有一个订阅就删掉另一个，并去掉 🎯 节点选择组 `use` 里的它）；不换就没有节点。Clash 没有「首页选节点」概念，🎯 节点选择组默认走 ♻️ 自动选择（测速选最快节点），想指定节点就在组里手动选，DIRECT 也保留在组内；其余组跟随节点选择。配置已通过 Mihomo 内核校验，兼容 Stash / Clash Verge / Mihomo Party 等主流客户端；规则集走 jsdelivr CDN 下载。
+使用前把 `proxy-providers` 里 `sub1`、`sub2` 的 url 换成自己的订阅链接（只有一个订阅就删掉另一个，并去掉 🎯 节点选择组 `use` 里的它）；不换就没有节点。订阅链接必须是 Clash 格式（返回 YAML 节点列表），通用/base64 链接先用订阅转换（target=clash）转好再填；Stash 导入后在订阅页手动更新一次 providers，节点才会出现。Clash 没有「首页选节点」概念，🎯 节点选择组默认走 ♻️ 自动选择（测速选最快节点），想指定节点就在组里手动选，DIRECT 也保留在组内；其余组跟随节点选择。现行版 clash-20261207w：DNS 改为跟随分流规则（Mihomo respect-rules / Stash follow-rule），去掉 Stash 不认的 #组名 后缀，修复 Stash 上境外 DoH 直连被拦的问题；配置已通过 Mihomo 内核校验，兼容 Stash / Clash Verge / Mihomo Party 等主流客户端；规则集走 jsdelivr CDN 下载。
 
 导入链接：https://raw.githubusercontent.com/lxffuq/shadowrocket-rules/main/clash.yaml
