@@ -1,9 +1,10 @@
-# Clash / Mihomo 分流配置（clash-20261207w，与小火箭版 shadowrocket.conf 同步；Mihomo 与 Stash 双兼容）
+# Clash / Mihomo 分流配置（clash-20261208x，与小火箭版 shadowrocket.conf 同步；Mihomo 与 Stash 双兼容）
 # 分流逻辑与小火箭版一致：国内直连、国外代理、王者等国际游戏走游戏加速（跟随节点选择）、DNS 防泄漏
 # 使用前必改：把下面 proxy-providers 里 sub1、sub2 的 url 换成你自己的订阅链接（sub1 自建订阅，sub2 机场订阅；只有一个订阅就删掉另一个，并把 🎯 节点选择组 use 里的它去掉）。不换订阅链接就没有节点，配置无法使用
 # 订阅链接必须是 Clash 格式（返回 YAML 节点列表）：通用/base64 订阅链接直接填会拉不到节点，先用订阅转换（target=clash）转成 Clash 链接再填。Stash 导入后在订阅页手动更新一次 providers，节点才会出现
 # Clash 没有「首页选节点」概念：🎯 节点选择组默认走 ♻️ 自动选择（测速选最快节点），想指定节点就在组里手动选，DIRECT 也保留在组内可手动切；其余组跟随节点选择
 # w 版修复（2026-12-07）：DNS 改为跟随分流规则（Mihomo respect-rules / Stash follow-rule），去掉 Mihomo 专属的 #组名 后缀——Stash 不认该后缀且默认 DNS 直连，境外 DoH 直连在国内网络会被拦，是 Stash 上「没法用」的可能真因；改后 cloudflare-dns.com、dns.quad9.net 经规则走代理，国内 DoH 经规则直连
+# x 版加固（2026-12-08）：给四个 DNS 服务器域名加显式分流规则（境外 DoH 走节点选择、国内 DoH 直连），不再靠 GEOIP/兜底规则落对路——规则集或 GEOIP 数据更新时 DNS 上游的走向也不会漂移
 # 规则集来自 blackmatrix7 Clash 版，每日自动更新
 
 mixed-port: 7890
@@ -773,6 +774,11 @@ rules:
   - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
   - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
   - DOMAIN-SUFFIX,local,DIRECT
+  # DNS 服务器域名显式分流：核心自身 DoH 上游连接在 respect-rules/follow-rule 下按此走，不靠 GEOIP/兜底
+  - DOMAIN-SUFFIX,cloudflare-dns.com,🎯 节点选择
+  - DOMAIN-SUFFIX,dns.quad9.net,🎯 节点选择
+  - DOMAIN-SUFFIX,dns.alidns.com,DIRECT
+  - DOMAIN-SUFFIX,doh.pub,DIRECT
   - RULE-SET,Advertising,🛑 广告拦截
   - RULE-SET,Hijacking,🛑 广告拦截
   - RULE-SET,OpenAI,🧠 AI服务
